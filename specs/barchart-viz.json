@@ -1,0 +1,174 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "A grouped bar chart comparing four normalized vulnerability indicators across Malaysian states: poverty rate, unemployment rate, food inflation, and inverted income. Each metric is scaled to 0-100 for direct comparison, with an interactive dropdown to select different state groupings.",
+  "title": {
+    "text": "Multi-Dimensional Vulnerability: Comparing Key Economic Indicators",
+    "fontSize": 20,
+    "font": "Merriweather",
+    "fontWeight": 600,
+    "anchor": "middle",
+    "color": "#2d3748"
+  },
+  "width": "container",
+  "height": 500,
+  "data": {
+    "values": null
+  },
+  "params": [
+    {
+      "name": "state_group",
+      "value": "default",
+      "bind": {
+        "input": "select",
+        "options": [
+          "default",
+          "all",
+          "most_vulnerable",
+          "least_vulnerable",
+          "east_malaysia",
+          "federal_territories",
+          "peninsula_north",
+          "peninsula_south"
+        ],
+        "labels": [
+          "Default (9 States: Most & Least Vulnerable)",
+          "All 16 States",
+          "Most Vulnerable (Top 8)",
+          "Least Vulnerable (Bottom 8)",
+          "East Malaysia (Sabah, Sarawak, Labuan)",
+          "Federal Territories (Kuala Lumpur, Putrajaya, Labuan)",
+          "Northern Peninsula (Penang, Kedah, Perlis, Perak)",
+          "Southern Peninsula (Johor, Melaka, Negeri Sembilan)"
+        ],
+        "name": "State Group: "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "datum.vulnerability_rank <= 6 || datum.vulnerability_rank >= 14",
+      "as": "in_default_group"
+    },
+    {
+      "calculate": "datum.vulnerability_rank <= 8",
+      "as": "in_most_vulnerable"
+    },
+    {
+      "calculate": "datum.vulnerability_rank >= 9",
+      "as": "in_least_vulnerable"
+    },
+    {
+      "calculate": "datum.state == 'Sabah' || datum.state == 'Sarawak' || datum.state == 'Labuan'",
+      "as": "in_east_malaysia"
+    },
+    {
+      "calculate": "datum.state == 'Kuala Lumpur' || datum.state == 'Putrajaya' || datum.state == 'Labuan'",
+      "as": "in_federal_territories"
+    },
+    {
+      "calculate": "datum.state == 'Penang' || datum.state == 'Kedah' || datum.state == 'Perlis' || datum.state == 'Perak'",
+      "as": "in_peninsula_north"
+    },
+    {
+      "calculate": "datum.state == 'Johor' || datum.state == 'Melaka' || datum.state == 'Negeri Sembilan'",
+      "as": "in_peninsula_south"
+    },
+    {
+      "filter": "state_group == 'default' ? datum.in_default_group : state_group == 'all' ? true : state_group == 'most_vulnerable' ? datum.in_most_vulnerable : state_group == 'least_vulnerable' ? datum.in_least_vulnerable : state_group == 'east_malaysia' ? datum.in_east_malaysia : state_group == 'federal_territories' ? datum.in_federal_territories : state_group == 'peninsula_north' ? datum.in_peninsula_north : state_group == 'peninsula_south' ? datum.in_peninsula_south : false"
+    }
+  ],
+  "mark": {
+    "type": "bar"
+  },
+  "encoding": {
+    "x": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Normalized Score (0-100, higher = more vulnerable)",
+      "scale": {
+        "domain": [0, 100],
+        "clamp": true
+      },
+      "axis": {
+        "titleFont": "Source Sans Pro",
+        "titleFontSize": 14,
+        "titleFontWeight": 600,
+        "labelFont": "Source Sans Pro",
+        "labelFontSize": 12,
+        "grid": true,
+        "gridOpacity": 0.3
+      }
+    },
+    "y": {
+      "field": "state",
+      "type": "nominal",
+      "title": null,
+      "sort": null,
+      "axis": {
+        "labelFont": "Source Sans Pro",
+        "labelFontSize": 13,
+        "labelFontWeight": 500,
+        "labelLimit": 200
+      }
+    },
+    "color": {
+      "field": "metric",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Poverty Rate",
+          "Unemployment",
+          "Food Inflation",
+          "Income (Inverted)"
+        ],
+        "scheme": "tableau10"
+      },
+      "legend": {
+        "title": "Economic Indicator",
+        "titleFont": "Source Sans Pro",
+        "titleFontSize": 13,
+        "titleFontWeight": 600,
+        "labelFont": "Source Sans Pro",
+        "labelFontSize": 12,
+        "orient": "top",
+        "direction": "horizontal",
+        "offset": 10
+      }
+    },
+    "yOffset": {
+      "field": "metric"
+    },
+    "tooltip": [
+      {
+        "field": "state",
+        "type": "nominal",
+        "title": "State"
+      },
+      {
+        "field": "metric",
+        "type": "nominal",
+        "title": "Indicator"
+      },
+      {
+        "field": "actualValueFormatted",
+        "type": "nominal",
+        "title": "Actual Value"
+      },
+      {
+        "field": "value",
+        "type": "quantitative",
+        "title": "Normalized Score (0-100)",
+        "format": ".1f"
+      }
+    ]
+  },
+  "config": {
+    "view": {
+      "stroke": null,
+      "continuousWidth": 720,
+      "continuousHeight": 500
+    },
+    "font": "Source Sans Pro",
+    "padding": {"left": 20, "right": 10, "top": 10, "bottom": 10}
+  }
+}

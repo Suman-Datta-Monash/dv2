@@ -1,0 +1,241 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "A four-dimensional scatter plot examining the relationship between median household income and food inflation rates across Malaysian states. Bubble size encodes poverty rates, color encodes unemployment rates, and an interactive slider filters states by minimum income threshold.",
+  "title": {
+    "text": "The Income-Inflation Paradox: Vulnerability Beyond Inflation Rates",
+    "fontSize": 20,
+    "font": "Merriweather",
+    "fontWeight": 600,
+    "anchor": "middle",
+    "color": "#2d3748"
+  },
+  "width": "container",
+  "height": 550,
+  "data": {
+    "values": null
+  },
+  "params": [
+    {
+      "name": "Income_Threshold",
+      "value": 0,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 10000,
+        "step": 500,
+        "name": "Minimum Median Income (RM): "
+      }
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "circle",
+        "opacity": 0.8
+      },
+      "transform": [
+        {
+          "filter": "datum.income_median >= Income_Threshold"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "income_median",
+          "type": "quantitative",
+          "title": "Median Household Income (RM, 2022)",
+          "scale": {
+            "domain": [3000, 11000]
+          },
+          "axis": {
+            "format": ",.0f",
+            "tickCount": 8,
+            "titleFont": "Source Sans Pro",
+            "titleFontSize": 14,
+            "titleFontWeight": 600,
+            "labelFont": "Source Sans Pro",
+            "labelFontSize": 12,
+            "grid": true,
+            "gridOpacity": 0.3
+          }
+        },
+        "y": {
+          "field": "food_inflation",
+          "type": "quantitative",
+          "title": "Food Inflation Year-over-Year (%, August 2025)",
+          "scale": {
+            "domain": [-0.3, 4.5],
+            "nice": true
+          },
+          "axis": {
+            "format": ".1f",
+            "titleFont": "Source Sans Pro",
+            "titleFontSize": 14,
+            "titleFontWeight": 600,
+            "labelFont": "Source Sans Pro",
+            "labelFontSize": 12,
+            "grid": true,
+            "gridOpacity": 0.3
+          }
+        },
+        "size": {
+          "field": "poverty_absolute",
+          "type": "quantitative",
+          "title": "Poverty Rate (%)",
+          "scale": {
+            "range": [100, 1000],
+            "domain": [0, 20]
+          },
+          "legend": {
+            "titleFont": "Source Sans Pro",
+            "titleFontSize": 13,
+            "titleFontWeight": 600,
+            "labelFont": "Source Sans Pro",
+            "labelFontSize": 11,
+            "orient": "top-left",
+            "offset": 10
+          }
+        },
+        "color": {
+          "field": "unemployment_rate",
+          "type": "quantitative",
+          "title": "Unemployment Rate (%)",
+          "scale": {
+            "scheme": "blues",
+            "domain": [1, 8]
+          },
+          "legend": {
+            "titleFont": "Source Sans Pro",
+            "titleFontSize": 13,
+            "titleFontWeight": 600,
+            "labelFont": "Source Sans Pro",
+            "labelFontSize": 11,
+            "orient": "top-right",
+            "offset": 10,
+            "gradientLength": 150
+          }
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "type": "nominal",
+            "title": "State"
+          },
+          {
+            "field": "income_median",
+            "type": "quantitative",
+            "title": "Median Income (RM)",
+            "format": ",.0f"
+          },
+          {
+            "field": "food_inflation",
+            "type": "quantitative",
+            "title": "Food Inflation (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "poverty_absolute",
+            "type": "quantitative",
+            "title": "Poverty Rate (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "unemployment_rate",
+            "type": "quantitative",
+            "title": "Unemployment (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "font": "Source Sans Pro",
+        "dx": {"expr": "datum.income_median < 5500 ? 20 : -20"},
+        "dy": {"expr": "datum.food_inflation < 1.85 ? 20 : -20"},
+        "align": {"expr": "datum.income_median < 5500 ? 'left' : 'right'"},
+        "baseline": {"expr": "datum.food_inflation < 1.85 ? 'bottom' : 'top'"}
+      },
+      "transform": [
+        {
+          "filter": "datum.income_median >= Income_Threshold"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "income_median",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "food_inflation",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "state",
+          "type": "nominal"
+        },
+        "opacity": {
+          "condition": {
+            "test": null,
+            "value": 1
+          },
+          "value": 0
+        },
+        "color": {
+          "value": "#1a202c"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "strokeDash": [6, 4],
+        "color": "#718096",
+        "opacity": 0.6,
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "y": {
+          "datum": null,
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "bottom",
+        "dx": -10,
+        "dy": -5,
+        "fontSize": 11,
+        "fontStyle": "italic",
+        "font": "Source Sans Pro"
+      },
+      "encoding": {
+        "x": {
+          "datum": 11000,
+          "type": "quantitative"
+        },
+        "y": {
+          "datum": null,
+          "type": "quantitative"
+        },
+        "text": {
+          "value": "National Average Inflation"
+        },
+        "color": {
+          "value": "#718096"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Source Sans Pro"
+  }
+}

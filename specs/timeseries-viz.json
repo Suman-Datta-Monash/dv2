@@ -1,0 +1,268 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "A multi-line time series chart tracking food inflation trends from 2015 to 2025 for Malaysian states and the national average. Users can select different state groupings via dropdown to compare inflation trajectories. The COVID-19 period is highlighted to show its impact on food price volatility.",
+  "title": {
+    "text": "A Decade of Food Price Volatility: Historical Inflation Trends (2015-2025)",
+    "fontSize": 20,
+    "font": "Merriweather",
+    "fontWeight": 600,
+    "anchor": "middle",
+    "color": "#2d3748"
+  },
+  "width": "container",
+  "height": 450,
+  "data": {
+    "values": null
+  },
+  "params": [
+    {
+      "name": "state_group",
+      "value": "default",
+      "bind": {
+        "input": "select",
+        "options": [
+          "default",
+          "all",
+          "high_vulnerability",
+          "high_income",
+          "east_malaysia",
+          "peninsula_north",
+          "peninsula_south",
+          "federal_territories"
+        ],
+        "labels": [
+          "Default (4 States + National Average)",
+          "All States",
+          "High Vulnerability (Sabah, Kelantan, Terengganu)",
+          "High Income (Selangor, Penang, Kuala Lumpur)",
+          "East Malaysia (Sabah, Sarawak, Labuan)",
+          "Northern Peninsula (Penang, Kedah, Perlis, Perak)",
+          "Southern Peninsula (Johor, Melaka, Negeri Sembilan)",
+          "Federal Territories (Kuala Lumpur, Putrajaya, Labuan)"
+        ],
+        "name": "State Group: "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "datum.state == 'Sabah' || datum.state == 'Kelantan' || datum.state == 'Selangor' || datum.state == 'Penang' || datum.state == 'National Average'",
+      "as": "in_default_group"
+    },
+    {
+      "calculate": "datum.state == 'Sabah' || datum.state == 'Kelantan' || datum.state == 'Terengganu' || datum.state == 'National Average'",
+      "as": "in_high_vulnerability"
+    },
+    {
+      "calculate": "datum.state == 'Selangor' || datum.state == 'Penang' || datum.state == 'Kuala Lumpur' || datum.state == 'National Average'",
+      "as": "in_high_income"
+    },
+    {
+      "calculate": "datum.state == 'Sabah' || datum.state == 'Sarawak' || datum.state == 'Labuan' || datum.state == 'National Average'",
+      "as": "in_east_malaysia"
+    },
+    {
+      "calculate": "datum.state == 'Penang' || datum.state == 'Kedah' || datum.state == 'Perlis' || datum.state == 'Perak' || datum.state == 'National Average'",
+      "as": "in_peninsula_north"
+    },
+    {
+      "calculate": "datum.state == 'Johor' || datum.state == 'Melaka' || datum.state == 'Negeri Sembilan' || datum.state == 'National Average'",
+      "as": "in_peninsula_south"
+    },
+    {
+      "calculate": "datum.state == 'Kuala Lumpur' || datum.state == 'Putrajaya' || datum.state == 'Labuan' || datum.state == 'National Average'",
+      "as": "in_federal_territories"
+    },
+    {
+      "filter": "state_group == 'default' ? datum.in_default_group : state_group == 'all' ? true : state_group == 'high_vulnerability' ? datum.in_high_vulnerability : state_group == 'high_income' ? datum.in_high_income : state_group == 'east_malaysia' ? datum.in_east_malaysia : state_group == 'peninsula_north' ? datum.in_peninsula_north : state_group == 'peninsula_south' ? datum.in_peninsula_south : state_group == 'federal_territories' ? datum.in_federal_territories : false"
+    }
+  ],
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "start": "2020-03-11",
+            "end": "2023-05-05"
+          }
+        ]
+      },
+      "mark": {
+        "type": "rect",
+        "filled": false,
+        "stroke": "#4a5568",
+        "strokeWidth": 2,
+        "strokeDash": [5, 3]
+      },
+      "encoding": {
+        "x": {
+          "field": "start",
+          "type": "temporal"
+        },
+        "x2": {
+          "field": "end"
+        },
+        "y": {
+          "datum": {"expr": "domain('y')[0]"},
+          "type": "quantitative"
+        },
+        "y2": {
+          "datum": {"expr": "domain('y')[1]"}
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x_pos": "2021-09-01"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "middle",
+        "fontSize": 11,
+        "fontStyle": "italic",
+        "font": "Source Sans Pro",
+        "color": "#4a5568"
+      },
+      "encoding": {
+        "x": {
+          "field": "x_pos",
+          "type": "temporal"
+        },
+        "y": {
+          "datum": {"expr": "domain('y')[1] * 0.9"},
+          "type": "quantitative"
+        },
+        "text": {
+          "value": "COVID-19 Period"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "point": false,
+        "strokeWidth": 2.5
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "title": "Time Period",
+          "axis": {
+            "format": "%Y",
+            "values": [
+              "2015-01-01",
+              "2016-01-01",
+              "2017-01-01",
+              "2018-01-01",
+              "2019-01-01",
+              "2020-01-01",
+              "2021-01-01",
+              "2022-01-01",
+              "2023-01-01",
+              "2024-01-01",
+              "2025-01-01"
+            ],
+            "labelAngle": 0,
+            "labelAlign": "center",
+            "labelPadding": 8,
+            "titleFont": "Source Sans Pro",
+            "titleFontSize": 14,
+            "titleFontWeight": 600,
+            "labelFont": "Source Sans Pro",
+            "labelFontSize": 12,
+            "grid": false
+          }
+        },
+        "y": {
+          "field": "inflation_yoy",
+          "type": "quantitative",
+          "title": "Food Inflation Year-over-Year (%)",
+          "scale": {
+            "nice": true
+          },
+          "axis": {
+            "format": ".1f",
+            "titleFont": "Source Sans Pro",
+            "titleFontSize": 14,
+            "titleFontWeight": 600,
+            "labelFont": "Source Sans Pro",
+            "labelFontSize": 12,
+            "grid": true,
+            "gridOpacity": 0.3
+          }
+        },
+        "color": {
+          "field": "state",
+          "type": "nominal",
+          "scale": {
+            "scheme": "tableau20"
+          },
+          "legend": {
+            "title": "State / Region",
+            "titleFont": "Source Sans Pro",
+            "titleFontSize": 13,
+            "titleFontWeight": 600,
+            "labelFont": "Source Sans Pro",
+            "labelFontSize": 11,
+            "orient": "right",
+            "symbolType": "stroke",
+            "symbolStrokeWidth": 2.5,
+            "labelLimit": 120,
+            "columns": 1
+          }
+        },
+        "strokeDash": {
+          "condition": {
+            "test": "datum.state == 'National Average'",
+            "value": [6, 4]
+          },
+          "value": [0]
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "type": "nominal",
+            "title": "State"
+          },
+          {
+            "field": "date",
+            "type": "temporal",
+            "title": "Date",
+            "format": "%B %Y"
+          },
+          {
+            "field": "inflation_yoy",
+            "type": "quantitative",
+            "title": "Inflation (%)",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "strokeDash": [2, 2],
+        "color": "#a0aec0",
+        "opacity": 0.5
+      },
+      "encoding": {
+        "y": {
+          "datum": 0
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Source Sans Pro"
+  }
+}

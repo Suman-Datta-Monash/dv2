@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An HD-level data visualization examining food affordability challenges across Malaysian states, combining poverty, unemployment, inflation, and income data."
+    />
+    <meta name="author" content="Suman Datta" />
+    <meta
+      name="keywords"
+      content="Malaysia, food affordability, poverty, inflation, data visualization, FIT3179"
+    />
+
+    <title>
+      The Unequal Burden of Rising Food Costs in Malaysia | FIT3179 DV2
+    </title>
+
+    <!-- Prevent favicon 404 error -->
+    <link rel="icon" href="data:," />
+
+    <!-- Google Fonts: Scholarly Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;600;700&family=Source+Sans+Pro:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Skip Navigation for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ========================================================================
+       HEADER: Academic Title & Metadata
+       ======================================================================== -->
+    <header class="site-header">
+      <div class="container">
+        <h1 class="main-title">
+          The Unequal Burden of Rising Food Costs in Malaysia
+        </h1>
+        <p class="subtitle">
+          A Multi-Dimensional Analysis of Food Affordability Across Malaysian
+          States
+        </p>
+
+        <div class="header-meta">
+          <span class="meta-item"><strong>Author:</strong> Suman Datta</span>
+          <span class="meta-item"
+            ><strong>Course:</strong> FIT3179 Data Visualisation</span
+          >
+          <span class="meta-item"><strong>Date:</strong> October 2025</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+    <main id="main-content" class="main-content">
+      <div class="container">
+        <!-- ACADEMIC INTRODUCTION -->
+        <section class="section introduction-section">
+          <h2>Abstract</h2>
+          <div class="abstract-text">
+            <p>
+              <strong>Domain & Context:</strong> Rising food costs
+              disproportionately impact Malaysian households, particularly those
+              in economically vulnerable states. This visualization examines
+              food affordability through an integrated lens, combining food
+              inflation rates (August 2025), household median income (2022),
+              poverty rates (2022), and unemployment data (Q4 2024) across
+              Malaysia's states and federal territories.
+            </p>
+            <p>
+              <strong>Why & Who:</strong> Understanding geographic disparities
+              in food affordability is critical for policymakers, researchers,
+              and social welfare organizations seeking to address food security
+              challenges. This analysis targets Malaysian policy stakeholders,
+              academic researchers studying household economics, and citizens
+              interested in socioeconomic disparities. The visualizations reveal
+              that food affordability challenges extend beyond inflation rates
+              alone&mdash;states with moderate inflation but high poverty and
+              low incomes face severe vulnerabilities.
+            </p>
+            <p>
+              <strong>Research Questions:</strong> Which Malaysian states face
+              the greatest food affordability challenges? How do poverty,
+              unemployment, income levels, and food inflation interact to create
+              vulnerability? Has food inflation volatility affected states
+              differently over the past decade? This multi-faceted analysis
+              synthesizes economic indicators to identify states requiring
+              targeted intervention.
+            </p>
+          </div>
+        </section>
+
+        <!-- VISUALIZATION 1: MAP -->
+        <section class="section viz-section" id="viz-section-1">
+          <div class="viz-header">
+            <h2>Geographic Distribution of Food Inflation</h2>
+            <p class="viz-description">
+              Malaysia's food inflation landscape reveals significant geographic
+              variation. While the national average hovers around 2-3%,
+              individual states experience markedly different rates. Using an
+              interactive metric selector, users can explore five key economic
+              indicators&mdash;food inflation, poverty rates, unemployment,
+              household income, and the synthesized affordability burden
+              index&mdash;to understand how vulnerability varies geographically.
+              This choropleth map visualizes these metrics across Malaysian
+              states, with interactive tooltips revealing underlying economic
+              data. The visualization employs the perceptually uniform Viridis
+              color scheme (purple/blue → green → yellow progression),
+              ensuring accessibility and maintaining clear visual distinction
+              across the full range of values.
+            </p>
+            <p class="viz-insight">
+              <strong>Key Insight:</strong> Geographic inflation patterns do not
+              correlate perfectly with economic vulnerability. Some states with
+              moderate inflation rates face severe affordability challenges due
+              to high poverty and low incomes, highlighting the necessity of
+              multi-dimensional analysis.
+            </p>
+          </div>
+          <div class="viz-container" id="viz-map"></div>
+          <p class="viz-note">
+            <em>Interactive Feature:</em> Use the "Display Metric" dropdown to
+            switch between different economic indicators displayed on the map.
+            Options include Food Inflation Rate (default), Poverty Rate,
+            Unemployment Rate, Median Income, and the Affordability Burden
+            Index. The color scale and legend automatically adjust for each
+            metric, enabling geographic comparison across all key economic
+            dimensions.
+            <br />
+            <em>Note:</em> Hover over states to explore detailed tooltips
+            showing all economic metrics simultaneously. The graticule overlay
+            provides geographic reference points.<br />
+            <em>Median Income Display:</em> When this metric is selected, darker
+            colors represent higher incomes (lower vulnerability), and the
+            legend shows actual income values in descending order for easier
+            interpretation.
+          </p>
+        </section>
+
+        <!-- VISUALIZATION 2: SCATTER PLOT -->
+        <section class="section viz-section" id="viz-section-2">
+          <div class="viz-header">
+            <h2>The Income-Inflation Paradox</h2>
+            <p class="viz-description">
+              This scatter plot reveals a critical insight: vulnerability to
+              food price increases cannot be understood through inflation rates
+              alone. By plotting median household income against food inflation
+              rates, with bubble size representing poverty rates and color
+              indicating unemployment levels, the visualization exposes states
+              where multiple economic stressors compound. Sabah and Kelantan,
+              despite not experiencing the highest inflation, emerge as highly
+              vulnerable due to low incomes, high poverty (19.7% and 13.2%
+              respectively), and elevated unemployment.
+            </p>
+            <p class="viz-insight">
+              <strong>Key Insight:</strong> States in the lower-left quadrant
+              (low income, moderate-to-high inflation) represent the greatest
+              policy concern. These households face the "double burden" of
+              limited purchasing power and rising food costs. The interactive
+              income threshold filter enables exploration of specific income
+              segments.
+            </p>
+          </div>
+          <div class="viz-container" id="viz-scatter"></div>
+          <p class="viz-note">
+            <em>Interactive Feature:</em> Use the slider to filter states by
+            minimum median income level. Notable states (highest/lowest in
+            various metrics) are labeled for reference.
+          </p>
+        </section>
+
+        <!-- VISUALIZATION 3: TIME SERIES -->
+        <section class="section viz-section" id="viz-section-3">
+          <div class="viz-header">
+            <h2>A Decade of Food Price Volatility (2015-2025)</h2>
+            <p class="viz-description">
+              Historical context illuminates current challenges. This time
+              series visualization tracks food inflation trends for five
+              representative states&mdash;Sabah and Kelantan (high
+              vulnerability), Selangor and Penang (high income), and the
+              national average&mdash;over the past decade. The visualization
+              reveals three distinct periods: the 2015-2016 inflation spike
+              (reaching 6%+), the 2018-2019 stabilization, and the post-COVID
+              resurgence (2021-2025). The COVID-19 period (March 2020 - May
+              2023, per WHO declaration), marked with a dashed outline,
+              highlights a structural disruption affecting all states.
+            </p>
+            <p class="viz-insight">
+              <strong>Key Insight:</strong> All states experienced similar
+              inflation trajectories, suggesting national rather than regional
+              price drivers. However, the <em>impact</em> of inflation varies
+              dramatically based on household income levels. A 3% inflation rate
+              imposes far greater burden on Kelantan (median income RM3,614)
+              compared to Selangor (RM9,983).
+            </p>
+          </div>
+          <div class="viz-container" id="viz-timeseries"></div>
+          <p class="viz-note">
+            <em>Interactive Feature:</em> Use the "State Group" dropdown to
+            explore different combinations of Malaysian states. The dataset
+            contains all 16 states plus the National Average (17 total
+            entities). Options include vulnerability-based groupings (high
+            vulnerability vs. high income), geographic regions (East Malaysia,
+            Peninsula North/South, Federal Territories), or view all states
+            simultaneously. The default selection shows 4 representative states
+            plus the national average for clarity and readability.
+            <br />
+            <em>Temporal Context:</em> The COVID-19 period (marked with a dashed
+            outline, March 11, 2020 - May 5, 2023 per WHO pandemic declaration)
+            disrupted food supply chains nationwide, triggering the current
+            inflation cycle that persists through 2025. The dotted horizontal
+            line at 0% marks the reference point for deflation versus inflation.
+            <br />
+            <em>Note:</em> The National Average line appears dashed in the chart
+            for visual distinction; however, due to Vega-Lite limitations, all
+            legend symbols display as solid lines. The legend dynamically
+            updates to show only the currently selected states.
+          </p>
+        </section>
+
+        <!-- VISUALIZATION 4: BAR CHART -->
+        <section class="section viz-section" id="viz-section-4">
+          <div class="viz-header">
+            <h2>Multi-Dimensional Vulnerability Comparison</h2>
+            <p class="viz-description">
+              Economic vulnerability emerges from the intersection of multiple
+              factors. This grouped bar chart compares four normalized
+              indicators&mdash;poverty rate, unemployment rate, food inflation,
+              and income (inverted)&mdash;for the six most vulnerable and three
+              least vulnerable states (ranked by computed Affordability Burden
+              Index). Normalization to a 0-100 scale enables direct comparison
+              across disparate metrics.
+            </p>
+            <p class="viz-insight">
+              <strong>Key Insight:</strong> Sabah and Kelantan exhibit high
+              scores across all vulnerability dimensions, marking them as
+              requiring comprehensive policy intervention. Conversely, Selangor,
+              Putrajaya, and Penang display low vulnerability scores despite
+              facing similar inflation rates, demonstrating how strong economic
+              foundations (high income, low poverty/unemployment) create
+              resilience.
+            </p>
+          </div>
+          <div class="viz-container" id="viz-barchart"></div>
+          <p class="viz-note">
+            <em>Interactive Feature:</em> Use the "State Group" dropdown to
+            explore different combinations of Malaysian states. Options include
+            the default view (9 states: top 6 most vulnerable + bottom 3 least
+            vulnerable), all 16 states, vulnerability-based groups (most/least
+            vulnerable states), or geographic regions (East Malaysia, Federal
+            Territories, Northern/Southern Peninsula). The normalization scale
+            remains consistent across all selections for fair comparison.
+            <br />
+            <em>Methodology:</em> Each metric is independently normalized to a
+            0-100 vulnerability score, where 100 represents the maximum observed
+            value for that metric across all states. For example, Sabah's
+            poverty rate (19.7%) receives a score of 100 as the highest, while
+            Perak's poverty rate (7.5%) scores 38.1 (representing 38.1% of
+            Sabah's rate). "Income (Inverted)" is calculated as 100 minus
+            normalized income, so higher scores indicate lower incomes (greater
+            vulnerability). This grouped bar design enables comparison both
+            within states (across metrics) and between states (same metric).
+            <br />
+            <em>Important Note on Income (Inverted):</em> The cyan "Income
+            (Inverted)" bar measures vulnerability from LOW income. States with
+            the highest incomes score 0 (least vulnerable) and may display no
+            visible bar—this is correct behavior. Kuala Lumpur, with Malaysia's
+            highest median income (RM 10,234), scores 0 on this metric,
+            demonstrating minimal income-related vulnerability despite high
+            unemployment. Conversely, states with lower incomes display larger
+            cyan bars, indicating greater vulnerability.
+          </p>
+        </section>
+
+        <!-- VISUALIZATION 5: INDEX MAP -->
+        <section class="section viz-section" id="viz-section-5">
+          <div class="viz-header">
+            <h2>Food Affordability Burden Index: The Complete Picture</h2>
+            <p class="viz-description">
+              This synthesized map integrates all analyzed metrics into a single
+              Affordability Burden Index, providing a holistic vulnerability
+              assessment. The index formula&mdash;(Poverty&times;2) +
+              (Unemployment&times;1.5) + (Inflation&times;3) -
+              (Income/10000&times;5)&mdash;weights inflation most heavily due to
+              its immediate household impact, while also accounting for
+              structural economic factors. The viridis color scheme
+              (purple/blue → green → yellow) communicates vulnerability levels,
+              with darker purple/blue tones indicating lower burden states and
+              yellow-green tones indicating higher burden.
+            </p>
+            <p class="viz-insight">
+              <strong>Key Insight:</strong> The index reveals a clear east-west
+              divide in Malaysian food affordability. Eastern states (Sabah,
+              Sarawak) and northeastern states (Kelantan, Terengganu) face
+              elevated burdens (index 35-51), while western states (Selangor,
+              Penang, Kuala Lumpur) maintain lower burdens (index 9-12). This
+              geographic pattern suggests structural economic disparities
+              requiring regional development strategies.
+            </p>
+          </div>
+          <div class="viz-container" id="viz-indexmap"></div>
+          <p class="viz-note">
+            <em>Interactive Feature:</em> Use the "Highlight Region" dropdown to
+            visually emphasize specific geographic or vulnerability-based
+            groups. Selected regions are highlighted with bold dark strokes,
+            while non-selected regions fade to 30% opacity for visual contrast.
+            Options include vulnerability-based groups (Most Vulnerable: top 8
+            states by affordability burden index, Least Vulnerable: bottom 8
+            states), geographic regions (East Malaysia, Federal Territories,
+            Northern/Southern Peninsula), or view all states equally (default).
+            This feature enables focused analysis of specific state groupings
+            while maintaining full map context.
+            <br />
+            <em>Index Interpretation:</em> Higher index values indicate greater
+            food affordability challenges. Negative values indicate states with
+            strong economic resilience. The index serves as a prioritization
+            tool for resource allocation.
+          </p>
+        </section>
+
+        <!-- CONCLUSIONS -->
+        <section class="section conclusions-section">
+          <h2>Key Findings & Policy Implications</h2>
+          <div class="findings-grid">
+            <div class="finding-card">
+              <h3>1. Multi-Dimensional Vulnerability</h3>
+              <p>
+                Food affordability cannot be assessed through inflation rates
+                alone. States with moderate inflation but low incomes and high
+                poverty (Sabah: 19.7%, Kelantan: 13.2%) face severe challenges,
+                while high-income states (Selangor: median RM9,983) demonstrate
+                resilience despite similar inflation.
+              </p>
+            </div>
+            <div class="finding-card">
+              <h3>2. Geographic Disparities</h3>
+              <p>
+                An east-west economic divide persists, with eastern and
+                northeastern states displaying elevated vulnerability across all
+                metrics. This pattern demands region-specific policy
+                interventions rather than national one-size-fits-all approaches.
+              </p>
+            </div>
+            <div class="finding-card">
+              <h3>3. Inflation Trajectory Context</h3>
+              <p>
+                The decade-long historical view reveals that current 2025
+                inflation levels (2-3%) remain below the 2015-2016 peak (6%+),
+                yet COVID-19 disruptions have created sustained price pressures
+                affecting all states uniformly.
+              </p>
+            </div>
+            <div class="finding-card">
+              <h3>4. Policy Recommendations</h3>
+              <p>
+                Targeted food subsidy programs, income support for low-earning
+                households in vulnerable states, and employment creation
+                initiatives in high-unemployment regions emerge as
+                evidence-based interventions. The Affordability Burden Index
+                provides an objective prioritization framework.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- /container -->
+    </main>
+
+    <!-- ========================================================================
+       FOOTER: Data Sources & Metadata
+       ======================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Data Sources</h3>
+            <ul class="source-list">
+              <li>
+                <strong>Food Inflation Data:</strong> Department of Statistics
+                Malaysia (DOSM), Consumer Price Index by State (2015-2025).
+                Filtered to Division 01 (Food & Non-Alcoholic Beverages).
+                <a
+                  href="https://open.dosm.gov.my/data-catalogue/cpi_state_inflation"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >OpenDOSM</a
+                >
+              </li>
+              <li>
+                <strong>Household Income Data:</strong> DOSM, Household Income &
+                Basic Amenities Survey 2022.
+                <a
+                  href="https://open.dosm.gov.my/data-catalogue/hh_income_state"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >OpenDOSM</a
+                >
+              </li>
+              <li>
+                <strong>Poverty Data:</strong> DOSM, Poverty in Malaysia 2022.
+                <a
+                  href="https://open.dosm.gov.my/data-catalogue/hh_poverty_state"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >OpenDOSM</a
+                >
+              </li>
+              <li>
+                <strong>Unemployment Data:</strong> DOSM, Labour Force Survey Fourth Quarter
+                2024.
+                <a
+                  href="https://open.dosm.gov.my/data-catalogue/lfs_qtr_state"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >OpenDOSM</a
+                >
+              </li>
+              <li>
+                <strong>Geographic Data:</strong> Malaysia state boundaries
+                (TopoJSON format).
+                <a
+                  href="https://github.com/jnewbery/CartogramMalaysia/blob/master/public/data/malaysia-states.topojson"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >CartogramMalaysia GitHub Repository</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Methodology</h3>
+            <p>
+              <strong>Affordability Burden Index Formula:</strong><br />
+              Index = (Poverty Rate &times; 2) + (Unemployment Rate &times; 1.5)
+              + (Food Inflation &times; 3) - (Median Income / 10,000 &times; 5)
+            </p>
+            <p class="methodology-note">
+              This formula weights inflation most heavily (&times;3) due to
+              immediate household impact, followed by poverty (&times;2)
+              reflecting structural vulnerability. Income is normalized and
+              inverted (higher income reduces burden). The index provides a
+              standardized metric for inter-state comparison, where higher
+              values indicate greater food affordability challenges.
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Attribution & License</h3>
+            <p>
+              <strong>Created by:</strong> Suman Datta<br />
+              <strong>Course:</strong> FIT3179 Data Visualisation, Monash
+              University<br />
+              <strong>Date Created:</strong> October 2025
+            </p>
+            <p class="license-note">
+              This visualization is created for educational purposes. All data
+              sources are publicly available from the Department of Statistics
+              Malaysia under open data licenses. Visualizations created using
+              <a
+                href="https://vega.github.io/vega-lite/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Vega-Lite</a
+              >.
+            </p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Acknowledgement of AI Use</h3>
+            <p>
+              I used Claude Sonnet 4.5 (<a
+                href="https://claude.ai/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >claude.ai</a
+              >) and ChatGPT 5 (<a
+                href="https://chatgpt.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >chatgpt.com</a
+              >) to refine academic narrative text and identify Vega-Lite
+              technical limitations (multiple iterations). AI outputs were
+              modified by verifying factual claims against original data sources
+              and adapting language to academic standards.
+            </p>
+            <p class="methodology-note">
+              All data analysis, visualization design, Vega-Lite specifications,
+              and interpretative insights are original works. AI was used solely
+              to enhance writing clarity and documentation completeness.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2025 Suman Datta. Created with
+            <a
+              href="https://vega.github.io/vega-lite/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Vega-Lite</a
+            >
+            for FIT3179 Data Visualisation.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- No JavaScript Fallback -->
+    <noscript>
+      <div class="noscript-warning">
+        <div class="container">
+          <h2>JavaScript Required</h2>
+          <p>
+            This data visualization requires JavaScript to display interactive
+            charts. Please enable JavaScript in your browser settings to view
+            the full visualization experience.
+          </p>
+          <p>
+            For more information about enabling JavaScript, visit
+            <a
+              href="https://www.enable-javascript.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >enable-javascript.com</a
+            >.
+          </p>
+        </div>
+      </div>
+    </noscript>
+
+    <!-- Main JavaScript Module -->
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

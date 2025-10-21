@@ -1,0 +1,177 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "An interactive choropleth map showing geographic distribution of five economic indicators across Malaysian states: food inflation rates, poverty rates, unemployment rates, median household income, and a synthesized affordability burden index. Users can switch between metrics using a dropdown selector.",
+  "title": {
+    "text": {
+      "expr": "selected_metric == 'food_inflation' ? 'Geographic Distribution of Food Inflation (August 2025)' : selected_metric == 'poverty_absolute' ? 'Geographic Distribution of Poverty Rates (2022)' : selected_metric == 'unemployment_rate' ? 'Geographic Distribution of Unemployment Rates (Fourth Quarter 2024)' : selected_metric == 'income_median' ? 'Geographic Distribution of Median Household Income (2022)' : 'Geographic Distribution of Affordability Burden Index'"
+    },
+    "fontSize": 20,
+    "font": "Merriweather",
+    "fontWeight": 600,
+    "anchor": "middle",
+    "color": "#2d3748"
+  },
+  "width": "container",
+  "height": 600,
+  "projection": {
+    "type": "mercator",
+    "center": [108, 4.5],
+    "scale": 2400
+  },
+  "params": [
+    {
+      "name": "selected_metric",
+      "value": "food_inflation",
+      "bind": {
+        "input": "select",
+        "options": [
+          "food_inflation",
+          "poverty_absolute",
+          "unemployment_rate",
+          "income_median",
+          "affordability_index"
+        ],
+        "labels": [
+          "Food Inflation Rate (%)",
+          "Poverty Rate (%)",
+          "Unemployment Rate (%)",
+          "Median Income (RM)",
+          "Affordability Burden Index"
+        ],
+        "name": "Display Metric: "
+      }
+    }
+  ],
+  "layer": [
+    {
+      "data": {
+        "url": "./data/malaysia-states.topojson",
+        "format": {
+          "type": "topojson",
+          "feature": "states"
+        }
+      },
+      "transform": [
+        {
+          "lookup": "properties.Name",
+          "from": {
+            "data": {
+              "values": null
+            },
+            "key": "state",
+            "fields": [
+              "food_inflation",
+              "income_median",
+              "poverty_absolute",
+              "unemployment_rate",
+              "affordability_index"
+            ]
+          }
+        },
+        {
+          "extent": "income_median",
+          "param": "income_extent"
+        },
+        {
+          "calculate": "selected_metric == 'income_median' ? (income_extent[1] - datum.income_median) : selected_metric == 'food_inflation' ? datum.food_inflation : selected_metric == 'poverty_absolute' ? datum.poverty_absolute : selected_metric == 'unemployment_rate' ? datum.unemployment_rate : datum.affordability_index",
+          "as": "metric_value"
+        },
+        {
+          "extent": "metric_value",
+          "param": "metric_extent"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "color": {
+          "field": "metric_value",
+          "type": "quantitative",
+          "scale": {
+            "type": "linear",
+            "domain": {"expr": "metric_extent"},
+            "scheme": "viridis",
+            "nice": true,
+            "zero": false
+          },
+          "legend": {
+            "title": {
+              "expr": "selected_metric == 'food_inflation' ? 'Food Inflation Rate (%)' : selected_metric == 'poverty_absolute' ? 'Poverty Rate (%)' : selected_metric == 'unemployment_rate' ? 'Unemployment Rate (%)' : selected_metric == 'income_median' ? 'Median Income (RM)' : 'Affordability Burden Index'"
+            },
+            "titleFont": "Source Sans Pro",
+            "titleFontSize": 13,
+            "titleFontWeight": 600,
+            "labelFont": "Source Sans Pro",
+            "labelFontSize": 12,
+            "orient": "bottom",
+            "direction": "horizontal",
+            "labelExpr": "selected_metric == 'income_median' ? 'RM ' + format(income_extent[1] - datum.value, ',.0f') : format(datum.value, selected_metric == 'income_median' ? ',.0f' : '.1f')",
+            "labelLimit": 100,
+            "titleLimit": 300
+          }
+        },
+        "tooltip": [
+          {
+            "field": "properties.Name",
+            "type": "nominal",
+            "title": "State"
+          },
+          {
+            "field": "food_inflation",
+            "type": "quantitative",
+            "title": "Food Inflation (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "income_median",
+            "type": "quantitative",
+            "title": "Median Income (RM)",
+            "format": ",.0f"
+          },
+          {
+            "field": "poverty_absolute",
+            "type": "quantitative",
+            "title": "Poverty Rate (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "unemployment_rate",
+            "type": "quantitative",
+            "title": "Unemployment (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "affordability_index",
+            "type": "quantitative",
+            "title": "Affordability Burden Index",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "graticule": {
+          "step": [2, 2]
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "stroke": "#718096",
+        "strokeWidth": 1.0,
+        "strokeDash": [3, 3],
+        "filled": false,
+        "opacity": 0.6
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Source Sans Pro"
+  }
+}
